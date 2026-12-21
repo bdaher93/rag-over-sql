@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    name: Safety gate and embedder (no services)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: sudo apt-get install -y unixodbc-dev
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+
+  demo-stack:
+    name: Demo stack (SQL Server + pgvector + Redis + API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Demo settings
+        run: sed 's/^ANTHROPIC_API_KEY=.*/ANTHROPIC_API_KEY=not-needed-for-this-check/' .env.demo > .env
+      - name: Start API with the demo database
+        run: docker compose --profile demo up -d --build api
+      - name: Crawl the demo schema and seed few-shot pairs
+        run: docker compose --profile demo run --rm demo-setup
+      - name: API is healthy and the vector store is populated
+        run: |
+          curl --fail --retry 30 --retry-connrefused --retry-delay 3 http://localhost:8000/health
+          n=$(docker compose exec -T postgres psql -U raguser -d ragdb -tAc "SELECT count(*) FROM schema_embeddings")
+          f=$(docker compose exec -T postgres psql -U raguser -d ragdb -tAc "SELECT count(*) FROM fewshot_pairs")
+          echo "schema objects: $n, few-shot pairs: $f"
+          test "$n" -gt 20 && test "$f" -ge 7
+      - name: Logs on failure
+        if: failure()
+        run: docker compose --profile demo logs --no-color | tail -200

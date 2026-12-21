@@ -1,0 +1,15 @@
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Client deliverables (not part of the codebase)
+*.pptx
+*.docx
+
+# Editor/OS
+.DS_Store
+
+# Python
+.pytest_cache/

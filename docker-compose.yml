@@ -1,0 +1,89 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mssql-init:
+        condition: service_completed_successfully
+        required: false          # only exists with --profile demo
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/app/scripts
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ragdb
+      POSTGRES_USER: raguser
+      POSTGRES_PASSWORD: ragpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raguser -d ragdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # ── Demo only (docker compose --profile demo up): a sample SQL Server ────────
+  mssql:
+    profiles: [demo]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "RagDemo#Admin2026"   # demo container only, never exposed beyond localhost
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssqldata:/var/opt/mssql
+
+  mssql-init:
+    profiles: [demo]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on: [mssql]
+    environment:
+      MSSQL_SA_PASSWORD: "RagDemo#Admin2026"
+    volumes:
+      - ./demo/mssql:/demo:ro
+    entrypoint: ["/bin/bash", "/demo/init.sh"]
+    restart: "no"
+
+  demo-setup:
+    profiles: [demo]
+    build: .
+    env_file:
+      - path: .env
+        required: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mssql-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/app/scripts
+    command: ["sh", "-c", "python scripts/refresh_schema.py && python scripts/seed_fewshot.py"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  mssqldata:

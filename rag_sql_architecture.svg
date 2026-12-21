@@ -1,0 +1,131 @@
+<svg viewBox="0 0 900 780" xmlns="http://www.w3.org/2000/svg" role="img" font-family="DM Sans, sans-serif" font-size="13">
+  <title>RAG-over-SQL Architecture</title>
+  <desc>End-to-end architecture for a natural-language-to-SQL system with multi-modal output</desc>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#043A4A"/>
+    </marker>
+    <marker id="arr-acc" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#FBAF47"/>
+    </marker>
+  </defs>
+  <text x="14" y="52" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 1 &#x2192; INPUT</text>
+  <text x="14" y="162" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 2 &#x2192; SCHEMA INTELLIGENCE</text>
+  <text x="14" y="312" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 3 &#x2192; QUERY ENGINE</text>
+  <text x="14" y="462" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 4 &#x2192; EXECUTION</text>
+  <text x="14" y="572" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 5 &#x2192; OUTPUT ROUTING</text>
+  <text x="14" y="682" font-size="10" fill="#999" font-weight="600" letter-spacing="1">LAYER 6 &#x2192; RESPONSE</text>
+  <line x1="0" y1="60" x2="900" y2="60" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="170" x2="900" y2="170" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="320" x2="900" y2="320" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="470" x2="900" y2="470" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="580" x2="900" y2="580" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="690" x2="900" y2="690" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="340" y="68" width="220" height="60" rx="8" fill="#043A4A"/>
+  <text x="450" y="93" text-anchor="middle" fill="white" font-weight="700" font-size="13">User Prompt</text>
+  <text x="450" y="112" text-anchor="middle" fill="#a5c4cc" font-size="11">"Show me Q1 revenue by region"</text>
+  <rect x="40" y="185" width="170" height="96" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="40" y="185" width="5" height="96" rx="3" fill="#FBAF47"/>
+  <text x="120" y="208" text-anchor="middle" fill="#043A4A" font-weight="700">Schema Crawler</text>
+  <text x="120" y="226" text-anchor="middle" fill="#555" font-size="11">Tables, columns, PKs/FKs</text>
+  <text x="120" y="242" text-anchor="middle" fill="#555" font-size="11">Data types, row counts</text>
+  <text x="120" y="258" text-anchor="middle" fill="#555" font-size="11">Business metadata overlay</text>
+  <text x="120" y="274" text-anchor="middle" fill="#888" font-size="10">Runs on schedule / on demand</text>
+  <rect x="240" y="185" width="170" height="96" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="240" y="185" width="5" height="96" rx="3" fill="#FBAF47"/>
+  <text x="325" y="208" text-anchor="middle" fill="#043A4A" font-weight="700">Vector Store</text>
+  <text x="325" y="226" text-anchor="middle" fill="#555" font-size="11">Embeddings per table/col</text>
+  <text x="325" y="242" text-anchor="middle" fill="#555" font-size="11">Example query library</text>
+  <text x="325" y="258" text-anchor="middle" fill="#555" font-size="11">Semantic search on schema</text>
+  <text x="325" y="274" text-anchor="middle" fill="#888" font-size="10">pgvector / Qdrant / Pinecone</text>
+  <rect x="440" y="185" width="170" height="96" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="440" y="185" width="5" height="96" rx="3" fill="#FBAF47"/>
+  <text x="525" y="208" text-anchor="middle" fill="#043A4A" font-weight="700">Few-Shot Library</text>
+  <text x="525" y="226" text-anchor="middle" fill="#555" font-size="11">NL &#x2192; SQL examples</text>
+  <text x="525" y="242" text-anchor="middle" fill="#555" font-size="11">Curated by domain experts</text>
+  <text x="525" y="258" text-anchor="middle" fill="#555" font-size="11">Retrieved by cosine sim</text>
+  <text x="525" y="274" text-anchor="middle" fill="#888" font-size="10">Top-k shots injected into prompt</text>
+  <rect x="640" y="185" width="220" height="96" rx="6" fill="#F4F7F9" stroke="#7D2C86" stroke-width="1.5"/>
+  <rect x="640" y="185" width="5" height="96" rx="3" fill="#7D2C86"/>
+  <text x="750" y="208" text-anchor="middle" fill="#043A4A" font-weight="700">SQL Server Database</text>
+  <text x="750" y="226" text-anchor="middle" fill="#555" font-size="11">Source of truth</text>
+  <text x="750" y="242" text-anchor="middle" fill="#555" font-size="11">Read-only service account</text>
+  <text x="750" y="258" text-anchor="middle" fill="#555" font-size="11">Row-level security enforced</text>
+  <text x="750" y="274" text-anchor="middle" fill="#888" font-size="10">pyodbc / SQLAlchemy</text>
+  <rect x="40" y="335" width="200" height="96" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="40" y="335" width="5" height="96" rx="3" fill="#F45C36"/>
+  <text x="140" y="358" text-anchor="middle" fill="#043A4A" font-weight="700">Context Assembler</text>
+  <text x="140" y="376" text-anchor="middle" fill="#555" font-size="11">User query + top-k schema</text>
+  <text x="140" y="392" text-anchor="middle" fill="#555" font-size="11">+ few-shot examples</text>
+  <text x="140" y="408" text-anchor="middle" fill="#555" font-size="11">&#x2192; structured LLM prompt</text>
+  <text x="140" y="424" text-anchor="middle" fill="#888" font-size="10">Token budget managed here</text>
+  <rect x="270" y="335" width="200" height="96" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="270" y="335" width="5" height="96" rx="3" fill="#F45C36"/>
+  <text x="370" y="358" text-anchor="middle" fill="#043A4A" font-weight="700">SQL Generator (LLM)</text>
+  <text x="370" y="376" text-anchor="middle" fill="#555" font-size="11">Generates T-SQL</text>
+  <text x="370" y="392" text-anchor="middle" fill="#555" font-size="11">Structured output mode</text>
+  <text x="370" y="408" text-anchor="middle" fill="#555" font-size="11">Returns SQL + reasoning</text>
+  <text x="370" y="424" text-anchor="middle" fill="#888" font-size="10">Claude Sonnet 4.5</text>
+  <rect x="500" y="335" width="200" height="96" rx="6" fill="#F4F7F9" stroke="#C12148" stroke-width="1.5"/>
+  <rect x="500" y="335" width="5" height="96" rx="3" fill="#C12148"/>
+  <text x="600" y="358" text-anchor="middle" fill="#043A4A" font-weight="700">SQL Safety Gate</text>
+  <text x="600" y="376" text-anchor="middle" fill="#555" font-size="11">Parse + validate AST</text>
+  <text x="600" y="392" text-anchor="middle" fill="#555" font-size="11">Block DDL / DML writes</text>
+  <text x="600" y="408" text-anchor="middle" fill="#555" font-size="11">Enforce TOP row limits</text>
+  <text x="600" y="424" text-anchor="middle" fill="#888" font-size="10">sqlparse / custom allowlist</text>
+  <text x="730" y="383" text-anchor="middle" fill="#C12148" font-size="11" font-weight="600">Retry</text>
+  <text x="730" y="398" text-anchor="middle" fill="#C12148" font-size="11">on fail</text>
+  <path d="M700,370 Q760,360 760,383 Q760,410 700,415" stroke="#C12148" stroke-width="1.5" fill="none" marker-end="url(#arr-acc)"/>
+  <rect x="200" y="485" width="200" height="72" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="200" y="485" width="5" height="72" rx="3" fill="#FBAF47"/>
+  <text x="300" y="508" text-anchor="middle" fill="#043A4A" font-weight="700">Query Executor</text>
+  <text x="300" y="526" text-anchor="middle" fill="#555" font-size="11">Runs validated SQL</text>
+  <text x="300" y="543" text-anchor="middle" fill="#555" font-size="11">Timeout + row cap enforced</text>
+  <rect x="450" y="485" width="200" height="72" rx="6" fill="#F4F7F9" stroke="#043A4A" stroke-width="1.5"/>
+  <rect x="450" y="485" width="5" height="72" rx="3" fill="#FBAF47"/>
+  <text x="550" y="508" text-anchor="middle" fill="#043A4A" font-weight="700">Result Cache</text>
+  <text x="550" y="526" text-anchor="middle" fill="#555" font-size="11">Redis / in-memory TTL cache</text>
+  <text x="550" y="543" text-anchor="middle" fill="#555" font-size="11">Keyed on query hash</text>
+  <rect x="340" y="595" width="220" height="62" rx="6" fill="#043A4A"/>
+  <text x="450" y="619" text-anchor="middle" fill="white" font-weight="700">Output Type Classifier</text>
+  <text x="450" y="638" text-anchor="middle" fill="#a5c4cc" font-size="11">LLM inspects result shape &#x2192; text / chart / table / Excel</text>
+  <rect x="40" y="700" width="160" height="65" rx="6" fill="#F4F7F9" stroke="#FBAF47" stroke-width="2"/>
+  <text x="120" y="722" text-anchor="middle" fill="#043A4A" font-weight="700">Text Answer</text>
+  <text x="120" y="740" text-anchor="middle" fill="#555" font-size="11">LLM-narrated summary</text>
+  <text x="120" y="756" text-anchor="middle" fill="#888" font-size="10">Markdown / plain text</text>
+  <rect x="225" y="700" width="160" height="65" rx="6" fill="#F4F7F9" stroke="#FBAF47" stroke-width="2"/>
+  <text x="305" y="722" text-anchor="middle" fill="#043A4A" font-weight="700">Interactive Chart</text>
+  <text x="305" y="740" text-anchor="middle" fill="#555" font-size="11">Auto chart-type selection</text>
+  <text x="305" y="756" text-anchor="middle" fill="#888" font-size="10">Plotly.js</text>
+  <rect x="410" y="700" width="160" height="65" rx="6" fill="#F4F7F9" stroke="#FBAF47" stroke-width="2"/>
+  <text x="490" y="722" text-anchor="middle" fill="#043A4A" font-weight="700">Data Table</text>
+  <text x="490" y="740" text-anchor="middle" fill="#555" font-size="11">Paginated grid view</text>
+  <text x="490" y="756" text-anchor="middle" fill="#888" font-size="10">Up to 10,000 rows</text>
+  <rect x="595" y="700" width="160" height="65" rx="6" fill="#F4F7F9" stroke="#FBAF47" stroke-width="2"/>
+  <text x="675" y="722" text-anchor="middle" fill="#043A4A" font-weight="700">Excel Export</text>
+  <text x="675" y="740" text-anchor="middle" fill="#555" font-size="11">Formatted .xlsx download</text>
+  <text x="675" y="756" text-anchor="middle" fill="#888" font-size="10">openpyxl / pandas</text>
+  <line x1="450" y1="128" x2="325" y2="185" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="450" y1="128" x2="450" y2="185" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="450" y1="128" x2="525" y2="185" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="210" y1="233" x2="640" y2="233" stroke="#043A4A" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <line x1="210" y1="233" x2="240" y2="233" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="325" y1="281" x2="325" y2="310" stroke="#043A4A" stroke-width="1.2"/>
+  <line x1="325" y1="310" x2="140" y2="335" stroke="#043A4A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="525" y1="281" x2="525" y2="310" stroke="#043A4A" stroke-width="1.2"/>
+  <line x1="525" y1="310" x2="140" y2="335" stroke="#043A4A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="240" y1="383" x2="270" y2="383" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="470" y1="383" x2="500" y2="383" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="600" y1="431" x2="600" y2="455" stroke="#043A4A" stroke-width="1.2"/>
+  <line x1="600" y1="455" x2="300" y2="485" stroke="#043A4A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="400" y1="521" x2="640" y2="233" stroke="#7D2C86" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="400" y1="521" x2="450" y2="521" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="550" y1="557" x2="550" y2="570" stroke="#043A4A" stroke-width="1.2"/>
+  <line x1="550" y1="570" x2="500" y2="595" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="300" y1="557" x2="300" y2="570" stroke="#043A4A" stroke-width="1.2"/>
+  <line x1="300" y1="570" x2="400" y2="595" stroke="#043A4A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="400" y1="640" x2="120" y2="700" stroke="#FBAF47" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+  <line x1="420" y1="657" x2="305" y2="700" stroke="#FBAF47" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+  <line x1="470" y1="657" x2="490" y2="700" stroke="#FBAF47" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+  <line x1="500" y1="640" x2="675" y2="700" stroke="#FBAF47" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+</svg>
